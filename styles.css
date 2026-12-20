@@ -693,46 +693,49 @@ code {
 
   .sticky-phone-col {
     position: sticky;
-    top: 56px;
+    top: 52px;
     z-index: 25;
-    width: 100%;
-    padding: 10px 0 14px;
-    background: linear-gradient(180deg, var(--surface) 78%, rgba(11, 16, 32, 0) 100%);
+    width: calc(100% + 48px);
+    margin-left: -24px;
+    padding: 8px 24px 10px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   }
 
   .sticky-phone-inner {
-    gap: 10px;
+    gap: 8px;
   }
 
   .titanium-phone--sticky {
-    width: 196px;
-    padding: 7px;
-    border-radius: 34px;
+    width: 148px;
+    padding: 6px;
+    border-radius: 28px;
     box-shadow:
-      0 20px 44px rgba(0, 0, 0, 0.72),
-      0 0 36px rgba(36, 87, 245, 0.22),
+      0 14px 32px rgba(0, 0, 0, 0.72),
+      0 0 28px rgba(36, 87, 245, 0.2),
       inset 0 0 0 1px rgba(255, 255, 255, 0.16);
   }
 
   .titanium-phone--sticky .phone-screen-glass {
-    border-radius: 28px;
+    border-radius: 22px;
   }
 
   .titanium-phone--sticky .dynamic-island {
-    top: 6px;
-    width: 56px;
-    height: 15px;
-    padding-right: 5px;
+    top: 5px;
+    width: 44px;
+    height: 12px;
+    padding-right: 4px;
   }
 
   .titanium-phone--sticky .island-camera {
-    width: 5px;
-    height: 5px;
+    width: 4px;
+    height: 4px;
   }
 
-  .titanium-phone--sticky .phone-btn-vol1 { top: 72px; height: 22px; }
-  .titanium-phone--sticky .phone-btn-vol2 { top: 102px; height: 22px; }
-  .titanium-phone--sticky .phone-btn-power { top: 88px; height: 34px; }
+  .titanium-phone--sticky .phone-btn-vol1 { top: 56px; height: 18px; }
+  .titanium-phone--sticky .phone-btn-vol2 { top: 80px; height: 18px; }
+  .titanium-phone--sticky .phone-btn-power { top: 68px; height: 28px; }
 
   .phone-quick-nav {
     padding: 4px;
@@ -745,14 +748,15 @@ code {
   }
 
   .story-steps {
-    gap: 18px;
-    padding-bottom: 40px;
+    gap: 20px;
+    padding-top: 12px;
+    padding-bottom: 140px;
   }
 
   .story-step {
-    padding: 22px 20px;
+    padding: 20px;
     border-radius: 20px;
-    scroll-margin-top: 400px;
+    scroll-margin-top: 430px;
   }
 
   .story-step h3 {

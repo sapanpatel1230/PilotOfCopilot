@@ -170,7 +170,7 @@ function initScrollWalkthrough() {
       });
     },
     {
-      rootMargin: isMobile ? "-55% 0px -25% 0px" : "-35% 0px -45% 0px",
+      rootMargin: isMobile ? "-62% 0px -15% 0px" : "-35% 0px -45% 0px",
       threshold: 0.05,
     }
   );
