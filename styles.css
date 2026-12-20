@@ -317,6 +317,7 @@ code {
   border-radius: 999px;
   padding: 8px 8px 8px 16px;
   font-size: 0.9rem;
+  max-width: 100%;
 }
 
 .unlocked-check {
@@ -768,6 +769,10 @@ code {
     display: none;
   }
 
+  .hero {
+    padding: 40px 0 64px;
+  }
+
   .pill-input-wrap {
     flex-direction: column;
     border-radius: 20px;
@@ -784,6 +789,13 @@ code {
   .pill-btn {
     width: 100%;
     justify-content: center;
+  }
+
+  .unlocked-pill {
+    border-radius: 20px;
+    padding: 14px;
+    width: 100%;
+    gap: 10px;
   }
 
   .spec-row {

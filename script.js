@@ -25,10 +25,14 @@ function triggerApkDownload() {
 
 async function submitEmailToWebhook(email) {
   if (!CONFIG.EMAIL_WEBHOOK_URL) return;
+  const isGoogleScript = CONFIG.EMAIL_WEBHOOK_URL.includes("script.google.com");
   try {
     await fetch(CONFIG.EMAIL_WEBHOOK_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      mode: isGoogleScript ? "no-cors" : "cors",
+      headers: isGoogleScript
+        ? { "Content-Type": "text/plain;charset=utf-8" }
+        : { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         email,
         source: "pilot-of-copilot-landing",
