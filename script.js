@@ -1,5 +1,5 @@
 /**
- * Pilot of Copilot v1.1.0 — Email Gate & Real Screenshot Gallery
+ * Pilot of Copilot v1.1.0 — Scroll-Driven Sticky Phone, Reveal Animations & Email Gate
  */
 const CONFIG = {
   APK_URL: "downloads/Copilot-Solution-Compass-47cc1f7.apk",
@@ -7,57 +7,6 @@ const CONFIG = {
   STORAGE_KEY: "pilot_of_copilot_unlocked_email",
   // Optional: Paste a Formspree, Google Apps Script, or webhook URL to collect emails remotely.
   EMAIL_WEBHOOK_URL: "",
-};
-
-const SHOTS = {
-  "plan-dark": {
-    src: "assets/screenshots/plan-dark.jpg",
-    tag: "PLAN • DARK THEME",
-    title: "File a flight plan for your idea",
-    desc: "Describe your business problem in plain words or attach a BRD/SOW (PDF, Word, or text up to 6 MB) to generate a complete Microsoft Copilot architecture.",
-  },
-  "plan-light": {
-    src: "assets/screenshots/plan-light.jpg",
-    tag: "PLAN • LIGHT THEME",
-    title: "Crisp Light Mode built in",
-    desc: "Automatic Light and Dark themes adapt seamlessly to your Android system preference while keeping the signature Cobalt Blue flight header.",
-  },
-  "flight-plan-build": {
-    src: "assets/screenshots/flight-plan-build.jpg",
-    tag: "CLEARED FOR BUILD",
-    title: "Tool-fit scoring & route recommendation",
-    desc: "See the recommended Copilot route (such as Copilot Studio + Power Automate) with confidence scores and architectural rationale.",
-  },
-  "flight-plan-parts": {
-    src: "assets/screenshots/flight-plan-parts.jpg",
-    tag: "6-PART BUILD GUIDE",
-    title: "Every deliverable ready to build",
-    desc: "Developer guide, instructions & skill file, connectors & tools, UI library & database, Copilot Code prompt, and test/govern/ship checklist.",
-  },
-  "learn-dark": {
-    src: "assets/screenshots/learn-dark.jpg",
-    tag: "LEARN • THE SEVEN TOOLS",
-    title: "Short lessons with Microsoft Learn links",
-    desc: "Track your progress across Copilot Studio, Cowork, Copilot Chat, Autopilot, Power Automate, Copilot Code, and M365 Copilot.",
-  },
-  "certify-dark": {
-    src: "assets/screenshots/certify-dark.jpg",
-    tag: "CERTIFY • UNLIMITED +",
-    title: "Pre-loaded tracks + add any certification",
-    desc: "Study notes and practice quizzes for AB-620, AB-900, AB-730, AB-731, and more—tap + to add any unlisted Microsoft certification.",
-  },
-  "social-dark": {
-    src: "assets/screenshots/social-dark.jpg",
-    tag: "COPILOT SOCIAL",
-    title: "Live announcements from official channels",
-    desc: "Follow Copilot on X, Copilot on LinkedIn, and the Microsoft 365 Developer Blog in one noise-free feed.",
-  },
-  "ask-dark": {
-    src: "assets/screenshots/ask-dark.jpg",
-    tag: "ASK • BYOK CHAT",
-    title: "Your Copilot questions, answered",
-    desc: "Ask about workflows vs. agents, Cowork vs. Copilot Chat, SKILL.md authoring, or certification paths using your own LLM API key.",
-  },
 };
 
 function isValidEmail(email) {
@@ -149,35 +98,111 @@ function initEmailGate() {
   });
 }
 
-function initGallery() {
-  const tabs = document.querySelectorAll(".g-tab[data-shot]");
-  const img = document.getElementById("galleryImage");
-  const tag = document.getElementById("galleryTag");
-  const title = document.getElementById("galleryTitle");
-  const desc = document.getElementById("galleryDesc");
+function swapImageSmooth(imgEl, newSrc, newAlt) {
+  if (!imgEl || imgEl.getAttribute("src") === newSrc) return;
+  imgEl.classList.add("is-switching");
+  setTimeout(() => {
+    imgEl.src = newSrc;
+    if (newAlt) imgEl.alt = newAlt;
+    imgEl.classList.remove("is-switching");
+  }, 150);
+}
 
-  tabs.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const shot = SHOTS[btn.dataset.shot];
-      if (!shot) return;
+function initHeroPhoneSwitch() {
+  const heroImg = document.getElementById("heroPhoneImg");
+  const chips = document.querySelectorAll(".theme-chip[data-hero-theme]");
 
-      tabs.forEach((t) => {
-        t.classList.remove("is-active");
-        t.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("is-active");
-      btn.setAttribute("aria-selected", "true");
-
-      img.src = shot.src;
-      img.alt = shot.title;
-      tag.textContent = shot.tag;
-      title.textContent = shot.title;
-      desc.textContent = shot.desc;
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      chips.forEach((c) => c.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      const isLight = chip.dataset.heroTheme === "light";
+      swapImageSmooth(
+        heroImg,
+        isLight ? "assets/screenshots/plan-light.jpg" : "assets/screenshots/plan-dark.jpg",
+        isLight ? "Pilot of Copilot Plan screen in Light Theme" : "Pilot of Copilot Plan screen in Dark Theme"
+      );
     });
   });
 }
 
+function initScrollWalkthrough() {
+  const steps = document.querySelectorAll(".story-step");
+  const stickyImg = document.getElementById("stickyPhoneImg");
+  const stickyLabel = document.getElementById("stickyScreenLabel");
+  const quickBtns = document.querySelectorAll(".q-btn[data-target]");
+
+  function activateStep(stepEl) {
+    if (!stepEl) return;
+    steps.forEach((s) => s.classList.remove("is-active"));
+    stepEl.classList.add("is-active");
+
+    const shot = stepEl.dataset.shot;
+    const label = stepEl.dataset.label;
+    const activeTab = stepEl.dataset.tab;
+
+    if (shot) {
+      swapImageSmooth(stickyImg, shot, label);
+    }
+    if (stickyLabel && label) {
+      stickyLabel.textContent = label;
+    }
+
+    quickBtns.forEach((btn) => {
+      const targetStep = document.getElementById(btn.dataset.target);
+      const btnTab = targetStep ? targetStep.dataset.tab : "";
+      btn.classList.toggle("is-active", btnTab === activeTab);
+    });
+  }
+
+  // Scroll-triggered switching as user scrolls through chapters
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          activateStep(entry.target);
+        }
+      });
+    },
+    { rootMargin: "-35% 0px -45% 0px", threshold: 0.05 }
+  );
+
+  steps.forEach((step) => {
+    observer.observe(step);
+    step.addEventListener("click", () => activateStep(step));
+  });
+
+  quickBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        activateStep(target);
+      }
+    });
+  });
+}
+
+function initRevealAnimations() {
+  const reveals = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  reveals.forEach((el) => observer.observe(el));
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initRevealAnimations();
   initEmailGate();
-  initGallery();
+  initHeroPhoneSwitch();
+  initScrollWalkthrough();
 });

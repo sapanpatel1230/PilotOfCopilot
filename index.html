@@ -6,7 +6,7 @@
   <title>Pilot of Copilot — v1.1.0 | The GPS for Microsoft Copilot</title>
   <meta name="description" content="Pilot of Copilot (v1.1.0) by Sapan Patel. Plan architectures from a BRD or SOW, master all 7 Copilot tools, add any Microsoft certification, follow live announcements, and bring your own LLM API key." />
   <meta property="og:title" content="Pilot of Copilot — v1.1.0 Android App" />
-  <meta property="og:description" content="File a flight plan for your Copilot idea. Real Light & Dark app experience with BYOK." />
+  <meta property="og:description" content="File a flight plan for your Copilot idea. Scroll through every real app screen and download the Android APK." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,6 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle Apple-style Cobalt Ambient Glow -->
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <!-- Minimalist Frosted Apple-Style Navigation -->
@@ -29,10 +28,9 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#flight-plan">Flight Plan</a>
-        <a href="#learn-ask">Learn &amp; Ask</a>
-        <a href="#certify-social">Certify &amp; Social</a>
-        <a href="#gallery">Screens</a>
+        <a href="#walkthrough">Walkthrough</a>
+        <a href="#step-learn">7 Tools</a>
+        <a href="#step-certify">Certify (+)</a>
         <a href="#specs">Specs &amp; BYOK</a>
       </nav>
 
@@ -41,20 +39,20 @@
   </header>
 
   <main>
-    <!-- Monumental Centered Apple-Style Hero -->
+    <!-- Monumental Centered Apple Hero -->
     <section class="hero" id="download">
       <div class="container hero-center">
-        <p class="hero-kicker">PILOT OF COPILOT • v1.1.0 • BY SAPAN PATEL</p>
-        <h1 class="hero-title">
+        <p class="hero-kicker reveal">PILOT OF COPILOT • v1.1.0 • BY SAPAN PATEL</p>
+        <h1 class="hero-title reveal">
           The GPS for<br />
           <span class="title-gradient">Microsoft Copilot.</span>
         </h1>
-        <p class="hero-subtitle">
+        <p class="hero-subtitle reveal">
           File a flight plan from any idea or BRD. Master all 7 Copilot tools. Add any certification you want. Powered by your own API key.
         </p>
 
         <!-- Sleek Centered Email-to-APK Pill -->
-        <div class="apple-gate" id="gateCard">
+        <div class="apple-gate reveal" id="gateCard">
           <form id="apkGateForm" class="gate-form" novalidate>
             <label for="emailInput" class="sr-only">Enter your email address to download the APK</label>
             <div class="pill-input-wrap">
@@ -101,160 +99,142 @@
           </div>
         </div>
 
-        <!-- Dual-Theme Hero Device Stage (Actual Light & Dark Screenshots) -->
-        <div class="hero-stage">
-          <figure class="device-mockup device-mockup--side">
-            <div class="device-bezel">
-              <img src="assets/screenshots/plan-light.jpg" alt="Pilot of Copilot Plan screen in Light Theme" loading="eager" />
-            </div>
-            <figcaption>Light Theme</figcaption>
-          </figure>
-
-          <figure class="device-mockup device-mockup--center">
-            <div class="device-bezel">
-              <img src="assets/screenshots/plan-dark.jpg" alt="Pilot of Copilot Plan screen in Dark Theme" loading="eager" />
-            </div>
-            <figcaption>Dark Theme • Default</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Chapter 1: Plan & 6-Part Flight Plan -->
-    <section class="chapter" id="flight-plan">
-      <div class="container">
-        <div class="chapter-header">
-          <span class="chapter-eyebrow">01 • FLIGHT PLANNER</span>
-          <h2>From plain idea or BRD<br />to cleared for build.</h2>
-          <p>
-            Describe your business problem or attach a <strong>BRD / SOW (PDF, Word, or text up to 6 MB)</strong>. Pilot of Copilot scores the best Microsoft Copilot tools and writes a complete 6-part implementation guide.
-          </p>
-        </div>
-
-        <div class="trio-showcase">
-          <article class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/screenshots/plan-dark.jpg" alt="Plan screen with use case input and BRD/SOW upload" loading="lazy" />
-            </div>
-            <div class="shot-copy">
-              <h3>Describe or Attach</h3>
-              <p>Type a scenario in plain English or upload a BRD/SOW up to 6 MB.</p>
-            </div>
-          </article>
-
-          <article class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/screenshots/flight-plan-build.jpg" alt="Cleared for build screen showing tool fit score 95 for Microsoft Copilot Studio" loading="lazy" />
-            </div>
-            <div class="shot-copy">
-              <h3>Cleared for Build</h3>
-              <p>See the recommended route (e.g. Copilot Studio + Power Automate) with confidence scores.</p>
-            </div>
-          </article>
-
-          <article class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/screenshots/flight-plan-parts.jpg" alt="6-part Flight Plan build guide screen" loading="lazy" />
-            </div>
-            <div class="shot-copy">
-              <h3>6-Part Build Guide</h3>
-              <p>Developer guide, skill file, connectors, UI/DB schema, Copilot Code prompt, and governance plan.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Chapter 2: Learn & Ask -->
-    <section class="chapter chapter--alt" id="learn-ask">
-      <div class="container">
-        <div class="split-feature">
-          <div class="split-copy">
-            <span class="chapter-eyebrow">02 • LEARN &amp; ASK</span>
-            <h2>Master all 7 tools.<br />Ask anything anytime.</h2>
-            <p>
-              <strong>Learn</strong> breaks down every tool in the Microsoft Copilot ecosystem with progress tracking and direct Microsoft Learn links. <strong>Ask</strong> gives you an instant BYOK assistant for architecture, licensing, and <code>SKILL.md</code> questions.
-            </p>
-            <div class="tool-chips">
-              <span>Copilot Studio</span>
-              <span>Cowork</span>
-              <span>Copilot Chat</span>
-              <span>Autopilot</span>
-              <span>Power Automate</span>
-              <span>Copilot Code</span>
-              <span>M365 Copilot</span>
-            </div>
+        <!-- Floating Hero Realistic Phone with Interactive Light/Dark Switch -->
+        <div class="hero-phone-wrap reveal">
+          <div class="hero-theme-switch" role="group" aria-label="Preview app theme">
+            <button type="button" class="theme-chip is-active" data-hero-theme="dark">Dark Mode</button>
+            <button type="button" class="theme-chip" data-hero-theme="light">Light Mode</button>
           </div>
 
-          <div class="split-phones">
-            <figure class="mini-phone">
-              <img src="assets/screenshots/learn-dark.jpg" alt="Learn screen showing the seven Copilot tools with progress counters" loading="lazy" />
-            </figure>
-            <figure class="mini-phone">
-              <img src="assets/screenshots/ask-dark.jpg" alt="Ask screen showing Copilot Q&A prompt suggestions" loading="lazy" />
-            </figure>
+          <div class="titanium-phone titanium-phone--hero">
+            <span class="phone-btn-side phone-btn-vol1" aria-hidden="true"></span>
+            <span class="phone-btn-side phone-btn-vol2" aria-hidden="true"></span>
+            <span class="phone-btn-side phone-btn-power" aria-hidden="true"></span>
+            <div class="phone-screen-glass">
+              <div class="dynamic-island" aria-hidden="true">
+                <span class="island-camera"></span>
+              </div>
+              <img id="heroPhoneImg" src="assets/screenshots/plan-dark.jpg" alt="Pilot of Copilot Plan screen" />
+              <div class="glass-sheen" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 3: Certify (Unlimited +) & Social -->
-    <section class="chapter" id="certify-social">
+    <!-- Apple Sticky-Scroll Interactive Walkthrough -->
+    <section class="walkthrough" id="walkthrough">
       <div class="container">
-        <div class="split-feature split-feature--reverse">
-          <div class="split-copy">
-            <span class="chapter-eyebrow">03 • CERTIFY &amp; SOCIAL</span>
-            <h2>Add any certification.<br />Stay ahead of the feed.</h2>
-            <p>
-              <strong>Certify</strong> includes study notes and practice quizzes for <strong>AB-620</strong>, <strong>AB-900</strong>, <strong>AB-730</strong>, <strong>AB-731</strong>, and more—and isn't capped: tap <strong>+</strong> to add any Microsoft certification you want. <strong>Copilot Social</strong> tracks live updates from X, LinkedIn, and the Microsoft 365 Developer Blog.
-            </p>
-            <div class="cert-highlights">
-              <div class="cert-pill"><strong>AB-620</strong> AI Agent Builder</div>
-              <div class="cert-pill"><strong>AB-900</strong> Copilot &amp; Agent Admin</div>
-              <div class="cert-pill"><strong>AB-730</strong> AI Business Pro</div>
-              <div class="cert-pill cert-pill--mint"><strong>+</strong> Add Any Cert</div>
+        <div class="chapter-header reveal">
+          <span class="chapter-eyebrow">INTERACTIVE WALKTHROUGH</span>
+          <h2>Scroll to fly through<br />every screen.</h2>
+          <p>As you scroll through each capability, the phone updates live—or tap any card or bottom tab to jump directly.</p>
+        </div>
+
+        <div class="sticky-layout">
+          <!-- Left: Scrollable Story Chapters -->
+          <div class="story-steps">
+            <article class="story-step is-active" id="step-plan-dark" data-shot="assets/screenshots/plan-dark.jpg" data-tab="plan" data-label="PLAN • DARK THEME">
+              <span class="step-num">01 / PLAN</span>
+              <h3>Describe your idea or attach a BRD.</h3>
+              <p>Start with plain English or upload a <strong>BRD / SOW (PDF, Word, or text up to 6 MB)</strong>. Pilot of Copilot maps your problem to the exact Microsoft Copilot stack.</p>
+              <div class="mobile-shot">
+                <img src="assets/screenshots/plan-dark.jpg" alt="Plan screen in Dark Theme" loading="lazy" />
+              </div>
+            </article>
+
+            <article class="story-step" id="step-plan-light" data-shot="assets/screenshots/plan-light.jpg" data-tab="plan" data-label="PLAN • LIGHT THEME">
+              <span class="step-num">02 / LIGHT &amp; DARK</span>
+              <h3>Seamless Light &amp; Dark themes.</h3>
+              <p>Adapts automatically to your phone's appearance with the signature Royal Cobalt header, crisp cards, and the Copilot radar compass.</p>
+              <div class="mobile-shot">
+                <img src="assets/screenshots/plan-light.jpg" alt="Plan screen in Light Theme" loading="lazy" />
+              </div>
+            </article>
+
+            <article class="story-step" id="step-build" data-shot="assets/screenshots/flight-plan-build.jpg" data-tab="plan" data-label="CLEARED FOR BUILD">
+              <span class="step-num">03 / TOOL SCORING</span>
+              <h3>Cleared for build with tool-fit scores.</h3>
+              <p>Get an instant architectural route (such as <strong>Copilot Studio + Power Automate</strong>) with confidence scores like <code>95</code> and clear reasoning.</p>
+              <div class="mobile-shot">
+                <img src="assets/screenshots/flight-plan-build.jpg" alt="Cleared for build screen with score 95" loading="lazy" />
+              </div>
+            </article>
+
+            <article class="story-step" id="step-parts" data-shot="assets/screenshots/flight-plan-parts.jpg" data-tab="plan" data-label="6-PART FLIGHT PLAN">
+              <span class="step-num">04 / BUILD GUIDE</span>
+              <h3>Complete 6-part flight plan.</h3>
+              <p>Generate a <strong>Developer guide</strong>, <strong>Instructions &amp; skill file</strong>, <strong>Connectors &amp; tools</strong>, <strong>UI library &amp; database</strong>, <strong>Copilot Code prompt</strong>, and <strong>Test, govern &amp; ship</strong> checklist.</p>
+              <div class="mobile-shot">
+                <img src="assets/screenshots/flight-plan-parts.jpg" alt="6-part flight plan build guide" loading="lazy" />
+              </div>
+            </article>
+
+            <article class="story-step" id="step-learn" data-shot="assets/screenshots/learn-dark.jpg" data-tab="learn" data-label="LEARN • 7 TOOLS">
+              <span class="step-num">05 / LEARN</span>
+              <h3>Master all 7 Copilot tools.</h3>
+              <p>Short, structured lessons with progress tracking (<code>1/4</code>, <code>1/3</code>) and official Microsoft Learn links across <strong>Copilot Studio</strong>, <strong>Cowork</strong>, <strong>Copilot Chat</strong>, <strong>Autopilot</strong>, <strong>Power Automate</strong>, <strong>Copilot Code</strong>, and <strong>M365 Copilot</strong>.</p>
+              <div class="mobile-shot">
+                <img src="assets/screenshots/learn-dark.jpg" alt="Learn screen showing the seven tools" loading="lazy" />
+              </div>
+            </article>
+
+            <article class="story-step" id="step-certify" data-shot="assets/screenshots/certify-dark.jpg" data-tab="certify" data-label="CERTIFY • UNLIMITED +">
+              <span class="step-num">06 / CERTIFY</span>
+              <h3>Add any certification you want.</h3>
+              <p>Pre-loaded with <strong>AB-620</strong>, <strong>AB-900</strong>, <strong>AB-730</strong>, <strong>AB-731</strong>, and more—and never capped. Tap <strong>+</strong> to add any Microsoft certification with study notes and practice quizzes.</p>
+              <div class="mobile-shot">
+                <img src="assets/screenshots/certify-dark.jpg" alt="Certify screen with AB-620, AB-900, AB-730, AB-731 and + button" loading="lazy" />
+              </div>
+            </article>
+
+            <article class="story-step" id="step-social" data-shot="assets/screenshots/social-dark.jpg" data-tab="social" data-label="COPILOT SOCIAL">
+              <span class="step-num">07 / SOCIAL</span>
+              <h3>Live Microsoft announcements.</h3>
+              <p>Follow <strong>Copilot on X</strong>, <strong>Copilot on LinkedIn</strong>, and the <strong>Microsoft 365 Developer Blog</strong> in one clean, noise-free feed.</p>
+              <div class="mobile-shot">
+                <img src="assets/screenshots/social-dark.jpg" alt="Copilot Social feed screen" loading="lazy" />
+              </div>
+            </article>
+
+            <article class="story-step" id="step-ask" data-shot="assets/screenshots/ask-dark.jpg" data-tab="ask" data-label="ASK • BYOK CHAT">
+              <span class="step-num">08 / ASK</span>
+              <h3>Ask anything with your own API key.</h3>
+              <p>Get instant answers on workflows vs. agents, <code>SKILL.md</code> files, licensing, and certification order—powered directly by OpenAI, Claude, Gemini, Grok, or OpenRouter.</p>
+              <div class="mobile-shot">
+                <img src="assets/screenshots/ask-dark.jpg" alt="Ask screen with Copilot Q&A prompts" loading="lazy" />
+              </div>
+            </article>
+          </div>
+
+          <!-- Right: Sticky Realistic Titanium Phone -->
+          <div class="sticky-phone-col">
+            <div class="sticky-phone-inner">
+              <div class="live-screen-badge" id="stickyScreenLabel">PLAN • DARK THEME</div>
+
+              <div class="titanium-phone titanium-phone--sticky">
+                <span class="phone-btn-side phone-btn-vol1" aria-hidden="true"></span>
+                <span class="phone-btn-side phone-btn-vol2" aria-hidden="true"></span>
+                <span class="phone-btn-side phone-btn-power" aria-hidden="true"></span>
+
+                <div class="phone-screen-glass">
+                  <div class="dynamic-island" aria-hidden="true">
+                    <span class="island-camera"></span>
+                  </div>
+                  <img id="stickyPhoneImg" src="assets/screenshots/plan-dark.jpg" alt="Interactive Pilot of Copilot screen" />
+                  <div class="glass-sheen" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <!-- Interactive Quick-Jump Bar beneath Sticky Phone -->
+              <div class="phone-quick-nav" role="navigation" aria-label="Jump to app section">
+                <button type="button" class="q-btn is-active" data-target="step-plan-dark">Plan</button>
+                <button type="button" class="q-btn" data-target="step-learn">Learn</button>
+                <button type="button" class="q-btn" data-target="step-certify">Certify</button>
+                <button type="button" class="q-btn" data-target="step-social">Social</button>
+                <button type="button" class="q-btn" data-target="step-ask">Ask</button>
+              </div>
             </div>
-          </div>
-
-          <div class="split-phones">
-            <figure class="mini-phone">
-              <img src="assets/screenshots/certify-dark.jpg" alt="Certify screen with AB-620, AB-900, AB-730, AB-731 and + button to add any certification" loading="lazy" />
-            </figure>
-            <figure class="mini-phone">
-              <img src="assets/screenshots/social-dark.jpg" alt="Copilot Social screen showing X, LinkedIn, and Microsoft 365 Developer Blog" loading="lazy" />
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive All-Screens Gallery -->
-    <section class="chapter chapter--alt" id="gallery">
-      <div class="container">
-        <div class="chapter-header">
-          <span class="chapter-eyebrow">EXPLORE EVERY SCREEN</span>
-          <h2>See the real app, tap by tap.</h2>
-        </div>
-
-        <div class="gallery-tabs" role="tablist" aria-label="App Screenshots">
-          <button type="button" class="g-tab is-active" role="tab" aria-selected="true" data-shot="plan-dark">Plan (Dark)</button>
-          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="plan-light">Plan (Light)</button>
-          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="flight-plan-build">Cleared for Build</button>
-          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="flight-plan-parts">6-Part Flight Plan</button>
-          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="learn-dark">Learn</button>
-          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="certify-dark">Certify (+ Any)</button>
-          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="social-dark">Copilot Social</button>
-          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="ask-dark">Ask</button>
-        </div>
-
-        <div class="gallery-stage">
-          <div class="gallery-phone">
-            <img id="galleryImage" src="assets/screenshots/plan-dark.jpg" alt="Pilot of Copilot Plan screen in Dark Theme" />
-          </div>
-          <div class="gallery-info">
-            <span class="gallery-tag" id="galleryTag">PLAN • DARK THEME</span>
-            <h3 id="galleryTitle">File a flight plan for your idea</h3>
-            <p id="galleryDesc">Describe your business problem in plain words or attach a BRD/SOW (PDF, Word, or text up to 6 MB) to generate a complete Microsoft Copilot architecture.</p>
           </div>
         </div>
       </div>
@@ -263,12 +243,12 @@
     <!-- Apple-Style Tech Specs & BYOK -->
     <section class="chapter" id="specs">
       <div class="container">
-        <div class="chapter-header">
+        <div class="chapter-header reveal">
           <span class="chapter-eyebrow">BYOK &amp; SPECIFICATIONS</span>
           <h2>Built for privacy.<br />Powered by your own key.</h2>
         </div>
 
-        <div class="specs-grid">
+        <div class="specs-grid reveal">
           <div class="spec-row">
             <div class="spec-key">Supported LLM Keys (BYOK)</div>
             <div class="spec-val">OpenAI, Anthropic Claude, Google Gemini, xAI Grok, OpenRouter, and more</div>
