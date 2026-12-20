@@ -5,8 +5,8 @@ const CONFIG = {
   APK_URL: "downloads/Copilot-Solution-Compass-47cc1f7.apk",
   APK_FILENAME: "Copilot-Solution-Compass-47cc1f7.apk",
   STORAGE_KEY: "pilot_of_copilot_unlocked_email",
-  // Optional: Paste a Formspree, Google Apps Script, or webhook URL to collect emails remotely.
-  EMAIL_WEBHOOK_URL: "",
+  // Formspree endpoint for collecting APK download emails
+  EMAIL_WEBHOOK_URL: "https://formspree.io/f/mgaynapv",
 };
 
 function isValidEmail(email) {
