@@ -1,14 +1,11 @@
-/* Pilot of Copilot v1.1.0 — Exact APK Design Tokens
- * Extracted from assets/index.android.bundle:
- * - Fonts: Bricolage Grotesque (headings), Instrument Sans (body/UI), JetBrains Mono (codes)
- * - Colors: #070b16 (bg), #0b1020 (surface), #111830 (card), #1a2242 (border),
- *           #2457f5 (primary blue), #2584e8 (azure), #5fd6a0 (mint), #9aa5c4 (muted), #ff6468 (alert)
- */
-:root {
+/* Pilot of Copilot v1.1.0 — Exact Light & Dark App Theme Tokens */
+:root,
+[data-theme="dark"] {
   --bg: #070b16;
   --surface: #0b1020;
   --card: #111830;
   --card-hover: #151e3b;
+  --card-inner: #161f3d;
   --border: #1a2242;
   --border-strong: #273363;
 
@@ -16,13 +13,44 @@
   --fg-muted: #9aa5c4;
 
   --primary: #2457f5;
-  --primary-hover: #3b69f7;
-  --azure: #2584e8;
+  --primary-soft: rgba(36, 87, 245, 0.16);
+  --primary-text: #8eaaff;
   --mint: #5fd6a0;
   --mint-soft: rgba(95, 214, 160, 0.14);
-  --blue-soft: rgba(36, 87, 245, 0.16);
   --danger: #ff6468;
 
+  --hero-banner-bg: linear-gradient(155deg, #0d257a 0%, #09184d 55%, #070b16 100%);
+  --nav-bg: rgba(7, 11, 22, 0.85);
+  --phone-tab-active-bg: rgba(36, 87, 245, 0.22);
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card-hover: #f8faff;
+  --card-inner: #eef2f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --fg: #0f172a;
+  --fg-muted: #475569;
+
+  --primary: #1a47d8;
+  --primary-soft: #e0e7ff;
+  --primary-text: #1a47d8;
+  --mint: #16a34a;
+  --mint-soft: #dcfce7;
+  --danger: #dc2626;
+
+  --hero-banner-bg: linear-gradient(155deg, #1d4ed8 0%, #1032a6 65%, #0a2075 100%);
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --phone-tab-active-bg: #e0e7ff;
+  --shadow-card: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+:root {
   --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -58,6 +86,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   position: relative;
+  transition: background-color var(--transition), color var(--transition);
 }
 
 h1, h2, h3, h4, .brand-text {
@@ -78,8 +107,8 @@ button {
 code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: var(--blue-soft);
-  color: #93c5fd;
+  background: var(--primary-soft);
+  color: var(--primary-text);
   padding: 0.15em 0.45em;
   border-radius: 6px;
 }
@@ -97,11 +126,11 @@ code {
 }
 
 :focus-visible {
-  outline: 2px solid var(--mint);
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 
-/* Ambient Glows matching APK palette */
+/* Ambient Glows */
 .app-glow {
   position: fixed;
   z-index: -1;
@@ -115,7 +144,7 @@ code {
   height: 460px;
   top: -160px;
   left: 10%;
-  background: radial-gradient(circle, rgba(36, 87, 245, 0.34), transparent 70%);
+  background: radial-gradient(circle, rgba(36, 87, 245, 0.24), transparent 70%);
 }
 
 .app-glow--mint {
@@ -123,7 +152,7 @@ code {
   height: 440px;
   top: 24%;
   right: -120px;
-  background: radial-gradient(circle, rgba(95, 214, 160, 0.14), transparent 70%);
+  background: radial-gradient(circle, rgba(95, 214, 160, 0.12), transparent 70%);
 }
 
 /* Container */
@@ -140,7 +169,7 @@ code {
   top: 0;
   z-index: 40;
   backdrop-filter: blur(16px);
-  background: rgba(7, 11, 22, 0.82);
+  background: var(--nav-bg);
   border-bottom: 1px solid var(--border);
 }
 
@@ -169,7 +198,7 @@ code {
   border-radius: 10px;
   background: var(--primary);
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(36, 87, 245, 0.4);
+  box-shadow: 0 6px 18px rgba(36, 87, 245, 0.35);
 }
 
 .version-pill {
@@ -185,7 +214,7 @@ code {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 24px;
 }
 
 .nav-links a {
@@ -197,6 +226,30 @@ code {
 
 .nav-links a:hover {
   color: var(--fg);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--fg);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
 }
 
 /* Buttons */
@@ -226,13 +279,12 @@ code {
 .btn-primary {
   background: var(--primary);
   color: #ffffff;
-  box-shadow: 0 8px 24px rgba(36, 87, 245, 0.35);
+  box-shadow: 0 8px 24px rgba(36, 87, 245, 0.32);
 }
 
 .btn-primary:hover {
-  background: var(--primary-hover);
+  filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: 0 10px 28px rgba(36, 87, 245, 0.48);
 }
 
 .btn-mint {
@@ -243,7 +295,7 @@ code {
 }
 
 .btn-mint:hover {
-  background: #7be0b2;
+  filter: brightness(1.06);
   transform: translateY(-1px);
 }
 
@@ -263,7 +315,7 @@ code {
 
 /* Hero Section */
 .hero {
-  padding: 52px 0 84px;
+  padding: 50px 0 84px;
 }
 
 .hero-grid {
@@ -282,7 +334,7 @@ code {
   letter-spacing: 0.05em;
   color: var(--mint);
   background: var(--mint-soft);
-  border: 1px solid rgba(95, 214, 160, 0.28);
+  border: 1px solid rgba(95, 214, 160, 0.3);
   padding: 6px 12px;
   border-radius: 999px;
   margin-bottom: 18px;
@@ -312,14 +364,14 @@ code {
 }
 
 .text-accent {
-  background: linear-gradient(120deg, var(--primary) 0%, var(--azure) 50%, var(--mint) 100%);
+  background: linear-gradient(120deg, var(--primary) 0%, #2584e8 50%, var(--mint) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .hero-lead {
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   color: var(--fg-muted);
   margin: 0 0 28px;
   max-width: 56ch;
@@ -329,13 +381,13 @@ code {
   color: var(--fg);
 }
 
-/* Email Gate Card (Exact #111830 Card + #1a2242 Border) */
+/* Email Gate Card */
 .gate-card {
   background: var(--card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 22px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-card);
 }
 
 .gate-header {
@@ -355,7 +407,7 @@ code {
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--azure);
+  color: var(--primary-text);
 }
 
 .gate-meta {
@@ -388,7 +440,7 @@ code {
 .input-group input[type="email"]:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(36, 87, 245, 0.25);
+  box-shadow: 0 0 0 3px rgba(36, 87, 245, 0.22);
 }
 
 .input-group input[type="email"].is-invalid {
@@ -428,7 +480,7 @@ code {
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--mint);
-  color: var(--bg);
+  color: #070b16;
 }
 
 .unlocked-title {
@@ -468,8 +520,7 @@ code {
   display: block;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.35rem;
-  color: var(--fg);
+  font-size: 1.32rem;
 }
 
 .stat-label {
@@ -483,7 +534,7 @@ code {
   background: var(--border-strong);
 }
 
-/* Interactive App Phone Frame (Exact APK #0b1020 + #111830 Dark UI) */
+/* Exact App Phone Frame */
 .hero-visual {
   display: flex;
   justify-content: center;
@@ -491,14 +542,12 @@ code {
 
 .phone-frame {
   width: 100%;
-  max-width: 356px;
-  background: #03060f;
+  max-width: 358px;
+  background: #0b1020;
   border: 2px solid var(--border-strong);
   border-radius: 40px;
-  padding: 12px;
-  box-shadow:
-    0 32px 72px rgba(0, 0, 0, 0.72),
-    0 0 0 1px rgba(36, 87, 245, 0.18);
+  padding: 11px;
+  box-shadow: var(--shadow-card);
 }
 
 .phone-status-bar {
@@ -508,7 +557,7 @@ code {
   padding: 4px 14px 8px;
   font-size: 0.7rem;
   font-weight: 600;
-  color: var(--fg-muted);
+  color: #9aa5c4;
 }
 
 .phone-island {
@@ -519,19 +568,112 @@ code {
 }
 
 .phone-screen {
-  background: var(--surface);
+  background: var(--bg);
+  color: var(--fg);
   border: 1px solid var(--border);
   border-radius: 30px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  min-height: 468px;
+  min-height: 500px;
 }
 
+.app-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Plan Hero Banner inside Phone (Matches Screenshots 1 & 3!) */
+.phone-plan-hero {
+  background: var(--hero-banner-bg);
+  color: #ffffff;
+  padding: 16px 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.phone-plan-meta {
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+
+.phone-plan-hero h3 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.phone-plan-hero p {
+  margin: 0;
+  font-size: 0.71rem;
+  line-height: 1.35;
+  opacity: 0.88;
+}
+
+.radar-dial {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+}
+
+.phone-content-pad {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.usecase-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.usecase-title {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.usecase-box {
+  background: var(--card-inner);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.71rem;
+  color: var(--fg-muted);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.brd-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.brd-row strong {
+  color: var(--primary-text);
+  display: block;
+}
+
+.brd-row span {
+  font-size: 0.66rem;
+  color: var(--fg-muted);
+}
+
+/* Generic Phone Screen Header (Learn, Certify, Social, Ask) */
 .app-screen-header {
-  background: var(--bg);
-  padding: 16px 16px 12px;
-  border-bottom: 1px solid var(--border);
+  padding: 16px 14px 8px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -540,34 +682,30 @@ code {
 
 .app-screen-title {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.32rem;
+  font-weight: 800;
   line-height: 1.15;
 }
 
 .app-screen-subtitle {
-  margin: 3px 0 0;
-  font-size: 0.75rem;
+  margin: 4px 0 0;
+  font-size: 0.73rem;
   color: var(--fg-muted);
+  line-height: 1.35;
 }
 
-.app-byok-chip {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  padding: 3px 8px;
+.plus-fab {
+  width: 32px;
+  height: 32px;
   border-radius: 999px;
-  background: var(--blue-soft);
-  color: #93c5fd;
-  border: 1px solid rgba(36, 87, 245, 0.4);
-}
-
-.app-body {
-  flex: 1;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+  border: none;
+  background: #8eaaff;
+  color: #070b16;
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .app-list-card {
@@ -581,17 +719,16 @@ code {
 }
 
 .cert-badge {
-  min-width: 68px;
+  min-width: 70px;
   padding-right: 8px;
-  border-right: 1px solid var(--border-strong);
 }
 
 .cert-code {
   display: block;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--azure);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--primary-text);
 }
 
 .cert-level {
@@ -607,87 +744,76 @@ code {
 
 .app-card-info h4 {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.25;
 }
 
 .app-card-info p {
   margin: 2px 0 0;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--fg-muted);
 }
 
-.app-chevron {
+.app-progress {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   color: var(--fg-muted);
-  font-size: 0.95rem;
 }
 
 .app-icon-tile {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--blue-soft);
-  color: #93c5fd;
-  border: 1px solid rgba(36, 87, 245, 0.35);
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
   display: grid;
   place-items: center;
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 700;
 }
 
-.plan-prompt-box,
-.plan-steps-card {
+.social-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.social-pill {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.ask-prompt-card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 10px 12px;
-  font-size: 0.77rem;
-}
-
-.plan-prompt-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 700;
-  color: var(--mint);
-  margin-bottom: 4px;
-}
-
-.plan-tools-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.plan-tool-pill {
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--blue-soft);
-  color: #93c5fd;
-  border: 1px solid rgba(36, 87, 245, 0.35);
-}
-
-.plan-steps-card ol {
-  margin: 0;
-  padding-left: 16px;
   font-size: 0.74rem;
-  color: var(--fg-muted);
   display: flex;
-  flex-direction: column;
-  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
+.ask-prompt-card span {
+  color: var(--primary-text);
+  font-weight: 700;
+}
+
+/* Bottom Tab Bar */
 .app-bottom-nav {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  background: var(--bg);
+  background: var(--surface);
   border-top: 1px solid var(--border);
-  padding: 7px 4px 9px;
+  padding: 6px 4px 8px;
 }
 
 .nav-tab {
@@ -701,7 +827,8 @@ code {
   font-weight: 600;
   color: var(--fg-muted);
   padding: 4px 2px;
-  transition: color var(--transition);
+  border-radius: 999px;
+  transition: color var(--transition), background-color var(--transition);
 }
 
 .nav-tab:hover {
@@ -709,7 +836,8 @@ code {
 }
 
 .nav-tab.is-active {
-  color: var(--primary-hover);
+  color: var(--primary-text);
+  background: var(--phone-tab-active-bg);
 }
 
 /* Sections */
@@ -756,6 +884,7 @@ code {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 24px;
+  box-shadow: var(--shadow-card);
   transition: transform var(--transition), border-color var(--transition), background-color var(--transition);
 }
 
@@ -783,15 +912,13 @@ code {
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--blue-soft);
-  color: #93c5fd;
-  border: 1px solid rgba(36, 87, 245, 0.35);
+  background: var(--primary-soft);
+  color: var(--primary-text);
 }
 
 .module-pill--mint {
   background: var(--mint-soft);
   color: var(--mint);
-  border-color: rgba(95, 214, 160, 0.35);
 }
 
 .card-submeta {
@@ -842,7 +969,7 @@ code {
 }
 
 .tool-card--accent {
-  border-color: rgba(95, 214, 160, 0.35);
+  border-color: rgba(95, 214, 160, 0.4);
 }
 
 .tool-badge {
@@ -850,7 +977,7 @@ code {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--azure);
+  color: var(--primary-text);
   margin-bottom: 8px;
 }
 
@@ -867,10 +994,11 @@ code {
 
 /* BYOK Panel */
 .byok-panel {
-  background: linear-gradient(135deg, var(--card), var(--surface));
+  background: var(--card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xl);
   padding: 36px;
+  box-shadow: var(--shadow-card);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -906,7 +1034,7 @@ code {
   font-weight: 600;
   padding: 10px 16px;
   border-radius: 999px;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border-strong);
   color: var(--fg);
 }
@@ -961,7 +1089,7 @@ code {
 }
 
 .faq-item a {
-  color: var(--azure);
+  color: var(--primary-text);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
