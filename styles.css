@@ -674,24 +674,92 @@ code {
   color: var(--fg);
 }
 
-/* Responsive */
+/* Responsive — Keep Sticky Titanium Phone on Mobile Too */
 @media (max-width: 900px) {
+  .walkthrough {
+    padding: 64px 0 84px;
+  }
+
+  .chapter-header {
+    margin-bottom: 32px;
+  }
+
   .sticky-layout {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 24px;
   }
 
   .sticky-phone-col {
-    display: none;
+    position: sticky;
+    top: 56px;
+    z-index: 25;
+    width: 100%;
+    padding: 10px 0 14px;
+    background: linear-gradient(180deg, var(--surface) 78%, rgba(11, 16, 32, 0) 100%);
+  }
+
+  .sticky-phone-inner {
+    gap: 10px;
+  }
+
+  .titanium-phone--sticky {
+    width: 196px;
+    padding: 7px;
+    border-radius: 34px;
+    box-shadow:
+      0 20px 44px rgba(0, 0, 0, 0.72),
+      0 0 36px rgba(36, 87, 245, 0.22),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+
+  .titanium-phone--sticky .phone-screen-glass {
+    border-radius: 28px;
+  }
+
+  .titanium-phone--sticky .dynamic-island {
+    top: 6px;
+    width: 56px;
+    height: 15px;
+    padding-right: 5px;
+  }
+
+  .titanium-phone--sticky .island-camera {
+    width: 5px;
+    height: 5px;
+  }
+
+  .titanium-phone--sticky .phone-btn-vol1 { top: 72px; height: 22px; }
+  .titanium-phone--sticky .phone-btn-vol2 { top: 102px; height: 22px; }
+  .titanium-phone--sticky .phone-btn-power { top: 88px; height: 34px; }
+
+  .phone-quick-nav {
+    padding: 4px;
+    gap: 2px;
+  }
+
+  .q-btn {
+    padding: 5px 10px;
+    font-size: 0.74rem;
+  }
+
+  .story-steps {
+    gap: 18px;
+    padding-bottom: 40px;
   }
 
   .story-step {
-    opacity: 1;
-    transform: none;
+    padding: 22px 20px;
+    border-radius: 20px;
+    scroll-margin-top: 400px;
+  }
+
+  .story-step h3 {
+    font-size: 1.25rem;
   }
 
   .mobile-shot {
-    display: block;
-    text-align: center;
+    display: none !important;
   }
 }
 

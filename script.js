@@ -155,7 +155,8 @@ function initScrollWalkthrough() {
     });
   }
 
-  // Scroll-triggered switching as user scrolls through chapters
+  // Scroll-triggered switching as user scrolls through chapters (desktop & mobile)
+  const isMobile = window.matchMedia("(max-width: 900px)").matches;
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -164,7 +165,10 @@ function initScrollWalkthrough() {
         }
       });
     },
-    { rootMargin: "-35% 0px -45% 0px", threshold: 0.05 }
+    {
+      rootMargin: isMobile ? "-55% 0px -25% 0px" : "-35% 0px -45% 0px",
+      threshold: 0.05,
+    }
   );
 
   steps.forEach((step) => {
