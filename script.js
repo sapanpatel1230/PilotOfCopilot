@@ -256,7 +256,7 @@ function initAppTabs() {
     });
   });
 
-  renderTab("certify");
+  renderTab("plan");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
