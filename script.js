@@ -1,208 +1,62 @@
 /**
- * Pilot of Copilot v1.1.0 — Email Gate, Light/Dark Theme & Exact 5-Tab App Replica
+ * Pilot of Copilot v1.1.0 — Email Gate & Real Screenshot Gallery
  */
 const CONFIG = {
   APK_URL: "downloads/Copilot-Solution-Compass-47cc1f7.apk",
   APK_FILENAME: "Copilot-Solution-Compass-47cc1f7.apk",
   STORAGE_KEY: "pilot_of_copilot_unlocked_email",
-  THEME_KEY: "pilot_of_copilot_theme",
   // Optional: Paste a Formspree, Google Apps Script, or webhook URL to collect emails remotely.
   EMAIL_WEBHOOK_URL: "",
 };
 
-const RADAR_SVG = `
-  <svg class="radar-dial" viewBox="0 0 100 100" aria-hidden="true">
-    <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="3 4" />
-    <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
-    <path d="M50 50 L38 92 A44 44 0 0 0 74 86 Z" fill="rgba(245,158,11,0.32)" />
-    <line x1="50" y1="50" x2="38" y2="92" stroke="#f59e0b" stroke-width="2" />
-    <circle cx="50" cy="50" r="15" fill="#ffffff" />
-    <path d="M44 47 L50 43 L56 47 L54 55 L46 55 Z" fill="#2457f5" />
-  </svg>
-`;
-
-const APP_TABS = {
-  plan: {
-    render: () => `
-      <div class="phone-plan-hero">
-        <div>
-          <div class="phone-plan-meta">Pilot of Copilot • Sapan Patel</div>
-          <h3>File a flight plan for your idea</h3>
-          <p>Describe it or attach the BRD. Get the right Copilot tools and a full build guide.</p>
-        </div>
-        ${RADAR_SVG}
-      </div>
-      <div class="phone-content-pad">
-        <div class="usecase-card">
-          <p class="usecase-title">Your use case</p>
-          <div class="usecase-box">
-            Example: HR gets 200 leave and policy questions a week by email. We want answers from our SharePoint policies and leave requests sent to managers for approval.
-          </div>
-          <div class="brd-row">
-            <span aria-hidden="true">&#128206;</span>
-            <div>
-              <strong>Attach a BRD or SOW</strong>
-              <span>PDF, Word or text, up to 6 MB</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    `,
+const SHOTS = {
+  "plan-dark": {
+    src: "assets/screenshots/plan-dark.jpg",
+    tag: "PLAN • DARK THEME",
+    title: "File a flight plan for your idea",
+    desc: "Describe your business problem in plain words or attach a BRD/SOW (PDF, Word, or text up to 6 MB) to generate a complete Microsoft Copilot architecture.",
   },
-  learn: {
-    render: () => `
-      <div class="app-screen-header">
-        <div>
-          <h2 class="app-screen-title">Learn</h2>
-          <p class="app-screen-subtitle">Short lessons for each Copilot tool, each with links to official Microsoft Learn pages.</p>
-        </div>
-      </div>
-      <div class="phone-content-pad">
-        <div class="app-list-card">
-          <div class="app-icon-tile">CS</div>
-          <div class="app-card-info">
-            <h4>Copilot Studio</h4>
-            <p>Build custom agents with instructions, knowledge, tools and skills</p>
-          </div>
-          <span class="app-progress">1/4 &rsaquo;</span>
-        </div>
-        <div class="app-list-card">
-          <div class="app-icon-tile">CW</div>
-          <div class="app-card-info">
-            <h4>Cowork</h4>
-            <p>Hand off multistep work across Microsoft 365</p>
-          </div>
-          <span class="app-progress">1/3 &rsaquo;</span>
-        </div>
-        <div class="app-list-card">
-          <div class="app-icon-tile">AP</div>
-          <div class="app-card-info">
-            <h4>Autopilot</h4>
-            <p>A constant cloud agent with its own identity and memory</p>
-          </div>
-          <span class="app-progress">1/2 &rsaquo;</span>
-        </div>
-        <div class="app-list-card">
-          <div class="app-icon-tile">PA</div>
-          <div class="app-card-info">
-            <h4>Power Automate</h4>
-            <p>Cloud flows, desktop flows and approvals</p>
-          </div>
-          <span class="app-progress">0/3 &rsaquo;</span>
-        </div>
-      </div>
-    `,
+  "plan-light": {
+    src: "assets/screenshots/plan-light.jpg",
+    tag: "PLAN • LIGHT THEME",
+    title: "Crisp Light Mode built in",
+    desc: "Automatic Light and Dark themes adapt seamlessly to your Android system preference while keeping the signature Cobalt Blue flight header.",
   },
-  certify: {
-    render: () => `
-      <div class="app-screen-header">
-        <div>
-          <h2 class="app-screen-title">Certify</h2>
-          <p class="app-screen-subtitle">Microsoft's Copilot and AI certifications, with study notes and a practice quiz for each. Tap + to add one not listed.</p>
-        </div>
-        <button type="button" class="plus-fab" title="Add any certification" aria-label="Add any certification">+</button>
-      </div>
-      <div class="phone-content-pad">
-        <div class="app-list-card">
-          <div class="cert-badge">
-            <span class="cert-code">AB-620</span>
-            <span class="cert-level">Associate</span>
-          </div>
-          <div class="app-card-info">
-            <h4>AI Agent Builder Associate</h4>
-            <p>6 practice questions</p>
-          </div>
-          <span class="app-progress">&rsaquo;</span>
-        </div>
-        <div class="app-list-card">
-          <div class="cert-badge">
-            <span class="cert-code">AB-900</span>
-            <span class="cert-level">Fundamentals</span>
-          </div>
-          <div class="app-card-info">
-            <h4>Copilot and Agent Administration Fundamentals</h4>
-            <p>5 practice questions</p>
-          </div>
-          <span class="app-progress">&rsaquo;</span>
-        </div>
-        <div class="app-list-card">
-          <div class="cert-badge">
-            <span class="cert-code">AB-730</span>
-            <span class="cert-level">Fundamentals</span>
-          </div>
-          <div class="app-card-info">
-            <h4>AI Business Professional</h4>
-            <p>5 practice questions</p>
-          </div>
-          <span class="app-progress">&rsaquo;</span>
-        </div>
-        <div class="app-list-card">
-          <div class="cert-badge">
-            <span class="cert-code">AB-731</span>
-            <span class="cert-level">Fundamentals</span>
-          </div>
-          <div class="app-card-info">
-            <h4>AI Transformation Leader</h4>
-            <p>5 practice questions</p>
-          </div>
-          <span class="app-progress">&rsaquo;</span>
-        </div>
-      </div>
-    `,
+  "flight-plan-build": {
+    src: "assets/screenshots/flight-plan-build.jpg",
+    tag: "CLEARED FOR BUILD",
+    title: "Tool-fit scoring & route recommendation",
+    desc: "See the recommended Copilot route (such as Copilot Studio + Power Automate) with confidence scores and architectural rationale.",
   },
-  social: {
-    render: () => `
-      <div class="app-screen-header">
-        <div>
-          <h2 class="app-screen-title">Copilot Social</h2>
-          <p class="app-screen-subtitle">Live announcements from Microsoft's official Copilot channels.</p>
-        </div>
-      </div>
-      <div class="phone-content-pad">
-        <div class="social-pill-row">
-          <span class="social-pill">X • Copilot on X</span>
-          <span class="social-pill">in • Copilot on LinkedIn</span>
-        </div>
-        <div class="usecase-card">
-          <div class="brd-row" style="border-top:none; padding-top:0; justify-content:space-between; margin-bottom:6px;">
-            <strong>Microsoft 365 Developer Blog</strong>
-            <span>3 d ago</span>
-          </div>
-          <p class="usecase-title" style="margin-bottom:4px;">Ignite 2026 recap: building AI agents that work with your team</p>
-          <p style="margin:0; font-size:0.7rem; color:var(--fg-muted); line-height:1.4;">
-            See how developers build AI agents that work as teammates inside Microsoft Teams conversations...
-          </p>
-        </div>
-      </div>
-    `,
+  "flight-plan-parts": {
+    src: "assets/screenshots/flight-plan-parts.jpg",
+    tag: "6-PART BUILD GUIDE",
+    title: "Every deliverable ready to build",
+    desc: "Developer guide, instructions & skill file, connectors & tools, UI library & database, Copilot Code prompt, and test/govern/ship checklist.",
   },
-  ask: {
-    render: () => `
-      <div class="app-screen-header">
-        <div>
-          <h2 class="app-screen-title">Ask</h2>
-          <p class="app-screen-subtitle">Any question about Copilot Studio, Cowork, Copilot Chat, Autopilot, Copilot Code, Power Automate or workflows.</p>
-        </div>
-      </div>
-      <div class="phone-content-pad">
-        <div class="ask-prompt-card">
-          <div>When should I use a workflow instead of an agent?</div>
-          <span>&nearr;</span>
-        </div>
-        <div class="ask-prompt-card">
-          <div>What is the difference between Cowork and Copilot Chat?</div>
-          <span>&nearr;</span>
-        </div>
-        <div class="ask-prompt-card">
-          <div>How do I write a SKILL.md file?</div>
-          <span>&nearr;</span>
-        </div>
-        <div class="ask-prompt-card">
-          <div>Which certification should a Copilot Studio developer take first?</div>
-          <span>&nearr;</span>
-        </div>
-      </div>
-    `,
+  "learn-dark": {
+    src: "assets/screenshots/learn-dark.jpg",
+    tag: "LEARN • THE SEVEN TOOLS",
+    title: "Short lessons with Microsoft Learn links",
+    desc: "Track your progress across Copilot Studio, Cowork, Copilot Chat, Autopilot, Power Automate, Copilot Code, and M365 Copilot.",
+  },
+  "certify-dark": {
+    src: "assets/screenshots/certify-dark.jpg",
+    tag: "CERTIFY • UNLIMITED +",
+    title: "Pre-loaded tracks + add any certification",
+    desc: "Study notes and practice quizzes for AB-620, AB-900, AB-730, AB-731, and more—tap + to add any unlisted Microsoft certification.",
+  },
+  "social-dark": {
+    src: "assets/screenshots/social-dark.jpg",
+    tag: "COPILOT SOCIAL",
+    title: "Live announcements from official channels",
+    desc: "Follow Copilot on X, Copilot on LinkedIn, and the Microsoft 365 Developer Blog in one noise-free feed.",
+  },
+  "ask-dark": {
+    src: "assets/screenshots/ask-dark.jpg",
+    tag: "ASK • BYOK CHAT",
+    title: "Your Copilot questions, answered",
+    desc: "Ask about workflows vs. agents, Cowork vs. Copilot Chat, SKILL.md authoring, or certification paths using your own LLM API key.",
   },
 };
 
@@ -267,7 +121,6 @@ function initEmailGate() {
   }
 
   emailInput.addEventListener("input", () => {
-    emailInput.classList.remove("is-invalid");
     emailError.textContent = "";
   });
 
@@ -276,7 +129,6 @@ function initEmailGate() {
     const email = emailInput.value.trim();
 
     if (!isValidEmail(email)) {
-      emailInput.classList.add("is-invalid");
       emailError.textContent = "Please enter a valid email address to unlock the APK.";
       emailInput.focus();
       return;
@@ -297,53 +149,35 @@ function initEmailGate() {
   });
 }
 
-function initAppTabs() {
-  const bodyEl = document.getElementById("appBody");
-  const tabs = document.querySelectorAll(".nav-tab[data-tab]");
-
-  function renderTab(tabKey) {
-    const tab = APP_TABS[tabKey];
-    if (!tab || !bodyEl) return;
-    bodyEl.innerHTML = tab.render();
-  }
+function initGallery() {
+  const tabs = document.querySelectorAll(".g-tab[data-shot]");
+  const img = document.getElementById("galleryImage");
+  const tag = document.getElementById("galleryTag");
+  const title = document.getElementById("galleryTitle");
+  const desc = document.getElementById("galleryDesc");
 
   tabs.forEach((btn) => {
     btn.addEventListener("click", () => {
-      tabs.forEach((t) => t.classList.remove("is-active"));
+      const shot = SHOTS[btn.dataset.shot];
+      if (!shot) return;
+
+      tabs.forEach((t) => {
+        t.classList.remove("is-active");
+        t.setAttribute("aria-selected", "false");
+      });
       btn.classList.add("is-active");
-      renderTab(btn.dataset.tab);
+      btn.setAttribute("aria-selected", "true");
+
+      img.src = shot.src;
+      img.alt = shot.title;
+      tag.textContent = shot.tag;
+      title.textContent = shot.title;
+      desc.textContent = shot.desc;
     });
   });
-
-  renderTab("plan");
-}
-
-function initThemeToggle() {
-  const btn = document.getElementById("themeToggleBtn");
-  const label = document.getElementById("themeToggleLabel");
-  const root = document.documentElement;
-
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    localStorage.setItem(CONFIG.THEME_KEY, theme);
-    if (label) {
-      label.textContent = theme === "dark" ? "Light" : "Dark";
-    }
-  }
-
-  const savedTheme = localStorage.getItem(CONFIG.THEME_KEY) || "dark";
-  applyTheme(savedTheme);
-
-  if (btn) {
-    btn.addEventListener("click", () => {
-      const current = root.getAttribute("data-theme") || "dark";
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
-  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initThemeToggle();
   initEmailGate();
-  initAppTabs();
+  initGallery();
 });

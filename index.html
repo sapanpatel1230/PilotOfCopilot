@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pilot of Copilot — v1.1.0 | File a Flight Plan for Your Copilot Idea</title>
-  <meta name="description" content="Pilot of Copilot (v1.1.0) by Sapan Patel — Describe your idea or attach a BRD/SOW (up to 6 MB). Get the right Copilot tools, a 6-part build guide, unlimited Microsoft certifications, live Microsoft Social feed, and BYOK Q&A." />
+  <title>Pilot of Copilot — v1.1.0 | The GPS for Microsoft Copilot</title>
+  <meta name="description" content="Pilot of Copilot (v1.1.0) by Sapan Patel. Plan architectures from a BRD or SOW, master all 7 Copilot tools, add any Microsoft certification, follow live announcements, and bring your own LLM API key." />
   <meta property="og:title" content="Pilot of Copilot — v1.1.0 Android App" />
-  <meta property="og:description" content="Plan. Learn. Certify (add any cert). Social. Ask. Available in Light & Dark themes with BYOK." />
+  <meta property="og:description" content="File a flight plan for your Copilot idea. Real Light & Dark app experience with BYOK." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,403 +14,295 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-glow app-glow--primary" aria-hidden="true"></div>
-  <div class="app-glow app-glow--mint" aria-hidden="true"></div>
+  <!-- Subtle Apple-style Cobalt Ambient Glow -->
+  <div class="ambient-glow" aria-hidden="true"></div>
 
-  <!-- Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#" class="brand" aria-label="Pilot of Copilot Home">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-          </svg>
-        </span>
-        <span class="brand-text">Pilot of Copilot</span>
-        <span class="version-pill">v1.1.0</span>
+  <!-- Minimalist Frosted Apple-Style Navigation -->
+  <header class="apple-nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand" aria-label="Pilot of Copilot Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+        </svg>
+        <span>Pilot of Copilot</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#preview">Live App</a>
-        <a href="#features">All Features</a>
-        <a href="#ecosystem">7 Tools</a>
-        <a href="#byok">BYOK</a>
-        <a href="#faq">FAQ</a>
+        <a href="#flight-plan">Flight Plan</a>
+        <a href="#learn-ask">Learn &amp; Ask</a>
+        <a href="#certify-social">Certify &amp; Social</a>
+        <a href="#gallery">Screens</a>
+        <a href="#specs">Specs &amp; BYOK</a>
       </nav>
 
-      <div class="header-actions">
-        <button type="button" id="themeToggleBtn" class="theme-toggle" aria-label="Switch between Dark and Light app theme" title="Toggle Dark / Light theme">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5" />
-            <line x1="12" y1="1" x2="12" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="23" />
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-            <line x1="1" y1="12" x2="3" y2="12" />
-            <line x1="21" y1="12" x2="23" y2="12" />
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-          </svg>
-          <span id="themeToggleLabel">Light</span>
-        </button>
-
-        <a href="#download" class="btn btn-sm btn-primary">
-          <span>Get APK</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-        </a>
-      </div>
+      <a href="#download" class="nav-cta">Get APK</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero + Email-Gated APK Download -->
+    <!-- Monumental Centered Apple-Style Hero -->
     <section class="hero" id="download">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>BY SAPAN PATEL • ANDROID APK v1.1.0 • 54.3 MB</span>
-          </div>
+      <div class="container hero-center">
+        <p class="hero-kicker">PILOT OF COPILOT • v1.1.0 • BY SAPAN PATEL</p>
+        <h1 class="hero-title">
+          The GPS for<br />
+          <span class="title-gradient">Microsoft Copilot.</span>
+        </h1>
+        <p class="hero-subtitle">
+          File a flight plan from any idea or BRD. Master all 7 Copilot tools. Add any certification you want. Powered by your own API key.
+        </p>
 
-          <h1>
-            File a <span class="text-accent">flight plan</span> for your Copilot idea.
-          </h1>
-
-          <p class="hero-lead">
-            Describe your use case or attach a <strong>BRD/SOW (up to 6 MB)</strong>. Get tool-fit scores, a 6-part implementation flight plan, structured lessons for all 7 Copilot tools, <strong>unlimited custom certifications</strong>, live Microsoft updates, and a BYOK Q&amp;A assistant.
-          </p>
-
-          <!-- Email-Gated APK Download Card -->
-          <div class="gate-card" id="gateCard">
-            <div class="gate-header">
-              <div class="gate-badge">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        <!-- Sleek Centered Email-to-APK Pill -->
+        <div class="apple-gate" id="gateCard">
+          <form id="apkGateForm" class="gate-form" novalidate>
+            <label for="emailInput" class="sr-only">Enter your email address to download the APK</label>
+            <div class="pill-input-wrap">
+              <input
+                type="email"
+                id="emailInput"
+                name="email"
+                placeholder="Enter your email ID to unlock APK..."
+                autocomplete="email"
+                required
+                aria-describedby="emailError"
+              />
+              <button type="submit" class="pill-btn" id="submitBtn">
+                <span>Download APK</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                <span>INSTANT APK DOWNLOAD</span>
-              </div>
-              <span class="gate-meta">Light &amp; Dark Theme • BYOK • Free</span>
+              </button>
             </div>
+            <p id="emailError" class="form-error" role="alert" aria-live="polite"></p>
+            <p class="gate-caption">Android 8.0+ • <code>Copilot-Solution-Compass-47cc1f7.apk</code> (54.3 MB) • Free &amp; BYOK</p>
+          </form>
 
-            <form id="apkGateForm" class="gate-form" novalidate>
-              <label for="emailInput" class="sr-only">Enter your email address</label>
-              <div class="input-group">
-                <input
-                  type="email"
-                  id="emailInput"
-                  name="email"
-                  placeholder="Enter your email ID (e.g. you@company.com)"
-                  autocomplete="email"
-                  required
-                  aria-describedby="emailError"
-                />
-                <button type="submit" class="btn btn-primary" id="submitBtn">
-                  <span class="btn-label">Download APK</span>
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                </button>
-              </div>
-              <p id="emailError" class="form-error" role="alert" aria-live="polite"></p>
-              <p class="gate-footnote">
-                Enter your email to unlock <code>Copilot-Solution-Compass-47cc1f7.apk</code> immediately.
-              </p>
-            </form>
-
-            <div id="gateUnlocked" class="gate-unlocked" hidden>
-              <div class="unlocked-banner">
-                <span class="unlocked-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </span>
-                <div>
-                  <p class="unlocked-title">Unlocked for <span id="unlockedEmail"></span></p>
-                  <p class="unlocked-sub">Your APK download should start automatically. Use the button below if needed.</p>
-                </div>
-              </div>
-
-              <div class="unlocked-actions">
-                <a
-                  id="directDownloadBtn"
-                  href="downloads/Copilot-Solution-Compass-47cc1f7.apk"
-                  download="Copilot-Solution-Compass-47cc1f7.apk"
-                  class="btn btn-mint btn-full"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span>Download Copilot-Solution-Compass-47cc1f7.apk (54.3 MB)</span>
-                </a>
-                <button type="button" id="changeEmailBtn" class="btn-link">Use a different email</button>
-              </div>
+          <div id="gateUnlocked" class="gate-unlocked" hidden>
+            <div class="unlocked-pill">
+              <span class="unlocked-check" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span>Unlocked for <strong id="unlockedEmail"></strong></span>
+              <a
+                id="directDownloadBtn"
+                href="downloads/Copilot-Solution-Compass-47cc1f7.apk"
+                download="Copilot-Solution-Compass-47cc1f7.apk"
+                class="pill-btn pill-btn--mint"
+              >
+                Download APK (54.3 MB)
+              </a>
             </div>
-          </div>
-
-          <!-- Stats Strip -->
-          <div class="hero-stats">
-            <div class="stat-item">
-              <span class="stat-value">6-Part</span>
-              <span class="stat-label">Flight Plans</span>
-            </div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div class="stat-item">
-              <span class="stat-value">7</span>
-              <span class="stat-label">Copilot Tools</span>
-            </div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div class="stat-item">
-              <span class="stat-value">Any</span>
-              <span class="stat-label">Cert via + Button</span>
-            </div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div class="stat-item">
-              <span class="stat-value">BYOK</span>
-              <span class="stat-label">5+ LLM Providers</span>
-            </div>
+            <button type="button" id="changeEmailBtn" class="btn-reset">Use a different email</button>
           </div>
         </div>
 
-        <!-- Exact App Replica Interactive Phone -->
-        <div class="hero-visual" id="preview">
-          <div class="phone-frame" aria-label="Interactive Pilot of Copilot Mobile App">
-            <div class="phone-status-bar" aria-hidden="true">
-              <span>9:41</span>
-              <span class="phone-island"></span>
-              <span>5G</span>
+        <!-- Dual-Theme Hero Device Stage (Actual Light & Dark Screenshots) -->
+        <div class="hero-stage">
+          <figure class="device-mockup device-mockup--side">
+            <div class="device-bezel">
+              <img src="assets/screenshots/plan-light.jpg" alt="Pilot of Copilot Plan screen in Light Theme" loading="eager" />
             </div>
+            <figcaption>Light Theme</figcaption>
+          </figure>
 
-            <div class="phone-screen">
-              <div class="app-body" id="appBody" aria-live="polite">
-                <!-- Rendered dynamically by script.js -->
-              </div>
-
-              <!-- Exact 5-Tab Bottom Bar -->
-              <nav class="app-bottom-nav" aria-label="App Preview Navigation">
-                <button type="button" class="nav-tab is-active" data-tab="plan">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg>
-                  <span>Plan</span>
-                </button>
-                <button type="button" class="nav-tab" data-tab="learn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
-                  <span>Learn</span>
-                </button>
-                <button type="button" class="nav-tab" data-tab="certify">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg>
-                  <span>Certify</span>
-                </button>
-                <button type="button" class="nav-tab" data-tab="social">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><line x1="7" y1="8" x2="17" y2="8" /><line x1="7" y1="12" x2="17" y2="12" /><line x1="7" y1="16" x2="13" y2="16" /></svg>
-                  <span>Social</span>
-                </button>
-                <button type="button" class="nav-tab" data-tab="ask">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
-                  <span>Ask</span>
-                </button>
-              </nav>
+          <figure class="device-mockup device-mockup--center">
+            <div class="device-bezel">
+              <img src="assets/screenshots/plan-dark.jpg" alt="Pilot of Copilot Plan screen in Dark Theme" loading="eager" />
             </div>
-          </div>
+            <figcaption>Dark Theme • Default</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- All Features Bento Grid -->
-    <section class="section" id="features">
+    <!-- Chapter 1: Plan & 6-Part Flight Plan -->
+    <section class="chapter" id="flight-plan">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">COMPLETE FEATURE SET</span>
-          <h2>Everything inside Pilot of Copilot.</h2>
-          <p>Tap any tab in the phone above—or toggle Light/Dark mode in the top bar—to experience the exact app interface.</p>
+        <div class="chapter-header">
+          <span class="chapter-eyebrow">01 • FLIGHT PLANNER</span>
+          <h2>From plain idea or BRD<br />to cleared for build.</h2>
+          <p>
+            Describe your business problem or attach a <strong>BRD / SOW (PDF, Word, or text up to 6 MB)</strong>. Pilot of Copilot scores the best Microsoft Copilot tools and writes a complete 6-part implementation guide.
+          </p>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento-card bento-card--wide">
-            <div class="card-top">
-              <span class="module-pill">01 / PLAN &amp; FLIGHT PLAN</span>
-              <span class="card-submeta">PDF, Word, or Text up to 6 MB</span>
+        <div class="trio-showcase">
+          <article class="shot-card">
+            <div class="shot-frame">
+              <img src="assets/screenshots/plan-dark.jpg" alt="Plan screen with use case input and BRD/SOW upload" loading="lazy" />
             </div>
-            <h3>Cleared for Build — 6-Part Flight Plan</h3>
-            <p>
-              Describe your use case or attach a BRD/SOW. Get tool-fit scores (e.g. <code>Microsoft Copilot Studio — 95</code>) and a complete 6-part build guide:
-            </p>
-            <ul class="feature-bullets">
-              <li><strong>Developer guide</strong> &amp; <strong>Instructions and skill file</strong> (ready to paste)</li>
-              <li><strong>Connectors, plugins and tools</strong> &amp; <strong>UI library and database</strong></li>
-              <li><strong>Copilot Code prompt</strong> &amp; <strong>Test, govern and ship</strong> checklist</li>
-            </ul>
+            <div class="shot-copy">
+              <h3>Describe or Attach</h3>
+              <p>Type a scenario in plain English or upload a BRD/SOW up to 6 MB.</p>
+            </div>
           </article>
 
-          <article class="bento-card">
-            <div class="card-top">
-              <span class="module-pill">02 / LEARN</span>
-              <span class="card-submeta">Progress Tracked</span>
+          <article class="shot-card">
+            <div class="shot-frame">
+              <img src="assets/screenshots/flight-plan-build.jpg" alt="Cleared for build screen showing tool fit score 95 for Microsoft Copilot Studio" loading="lazy" />
             </div>
-            <h3>The Seven Tools + MS Learn</h3>
-            <p>Short structured lessons with progress tracking (<code>1/4</code>, <code>1/3</code>) and direct links to official Microsoft Learn pages.</p>
+            <div class="shot-copy">
+              <h3>Cleared for Build</h3>
+              <p>See the recommended route (e.g. Copilot Studio + Power Automate) with confidence scores.</p>
+            </div>
           </article>
 
-          <article class="bento-card">
-            <div class="card-top">
-              <span class="module-pill module-pill--mint">03 / CERTIFY</span>
-              <span class="card-submeta">Unlimited Certs</span>
+          <article class="shot-card">
+            <div class="shot-frame">
+              <img src="assets/screenshots/flight-plan-parts.jpg" alt="6-part Flight Plan build guide screen" loading="lazy" />
             </div>
-            <h3>Add Any Certification (+)</h3>
-            <p>Includes <strong>AB-620</strong>, <strong>AB-900</strong>, <strong>AB-730</strong>, <strong>AB-731</strong>, and more—plus tap <strong>+</strong> to add any unlisted Microsoft cert with study notes and practice quizzes.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="card-top">
-              <span class="module-pill">04 / SOCIAL</span>
-              <span class="card-submeta">X • LinkedIn • Blog</span>
+            <div class="shot-copy">
+              <h3>6-Part Build Guide</h3>
+              <p>Developer guide, skill file, connectors, UI/DB schema, Copilot Code prompt, and governance plan.</p>
             </div>
-            <h3>Copilot Social Feed</h3>
-            <p>Follow <strong>Copilot on X</strong>, <strong>Copilot on LinkedIn</strong>, and the <strong>Microsoft 365 Developer Blog</strong> in one live stream.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="card-top">
-              <span class="module-pill">05 / ASK</span>
-              <span class="card-submeta">BYOK Chat</span>
-            </div>
-            <h3>Ask About Copilot</h3>
-            <p>Instant answers on workflows vs. agents, <code>SKILL.md</code> authoring, licensing, and certification paths—powered by your own API key.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 7 Copilot Tools Covered -->
-    <section class="section" id="ecosystem">
+    <!-- Chapter 2: Learn & Ask -->
+    <section class="chapter chapter--alt" id="learn-ask">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">THE SEVEN TOOLS</span>
-          <h2>Stop guessing which Copilot tool to use.</h2>
-          <p>Pilot of Copilot maps your use case across the entire Microsoft AI stack.</p>
-        </div>
+        <div class="split-feature">
+          <div class="split-copy">
+            <span class="chapter-eyebrow">02 • LEARN &amp; ASK</span>
+            <h2>Master all 7 tools.<br />Ask anything anytime.</h2>
+            <p>
+              <strong>Learn</strong> breaks down every tool in the Microsoft Copilot ecosystem with progress tracking and direct Microsoft Learn links. <strong>Ask</strong> gives you an instant BYOK assistant for architecture, licensing, and <code>SKILL.md</code> questions.
+            </p>
+            <div class="tool-chips">
+              <span>Copilot Studio</span>
+              <span>Cowork</span>
+              <span>Copilot Chat</span>
+              <span>Autopilot</span>
+              <span>Power Automate</span>
+              <span>Copilot Code</span>
+              <span>M365 Copilot</span>
+            </div>
+          </div>
 
-        <div class="tools-grid">
-          <div class="tool-card">
-            <span class="tool-badge">01</span>
-            <h3>Copilot Studio</h3>
-            <p>Build custom agents with instructions, knowledge, tools and skills.</p>
-          </div>
-          <div class="tool-card">
-            <span class="tool-badge">02</span>
-            <h3>Cowork</h3>
-            <p>Hand off multistep work across Microsoft 365.</p>
-          </div>
-          <div class="tool-card">
-            <span class="tool-badge">03</span>
-            <h3>Copilot Chat</h3>
-            <p>Ask, draft and summarise, extended with agents.</p>
-          </div>
-          <div class="tool-card">
-            <span class="tool-badge">04</span>
-            <h3>Autopilot</h3>
-            <p>A constant cloud agent with its own identity and memory.</p>
-          </div>
-          <div class="tool-card">
-            <span class="tool-badge">05</span>
-            <h3>Power Automate</h3>
-            <p>Cloud flows, desktop flows and approvals.</p>
-          </div>
-          <div class="tool-card">
-            <span class="tool-badge">06</span>
-            <h3>Copilot Code</h3>
-            <p>Generate apps and prompts ready to paste into your engineering workflow.</p>
-          </div>
-          <div class="tool-card tool-card--accent">
-            <span class="tool-badge">07</span>
-            <h3>M365 Copilot</h3>
-            <p>In-app AI across Teams, Outlook, SharePoint, Word, Excel and PowerPoint.</p>
+          <div class="split-phones">
+            <figure class="mini-phone">
+              <img src="assets/screenshots/learn-dark.jpg" alt="Learn screen showing the seven Copilot tools with progress counters" loading="lazy" />
+            </figure>
+            <figure class="mini-phone">
+              <img src="assets/screenshots/ask-dark.jpg" alt="Ask screen showing Copilot Q&A prompt suggestions" loading="lazy" />
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BYOK Section -->
-    <section class="section" id="byok">
+    <!-- Chapter 3: Certify (Unlimited +) & Social -->
+    <section class="chapter" id="certify-social">
       <div class="container">
-        <div class="byok-panel">
-          <div class="byok-copy">
-            <span class="section-tag">BRING YOUR OWN KEY</span>
-            <h2>Your API key. Your models. Zero lock-in.</h2>
+        <div class="split-feature split-feature--reverse">
+          <div class="split-copy">
+            <span class="chapter-eyebrow">03 • CERTIFY &amp; SOCIAL</span>
+            <h2>Add any certification.<br />Stay ahead of the feed.</h2>
             <p>
-              Configure your own LLM API key in Settings. Switch providers anytime with full control over cost, latency, and privacy.
+              <strong>Certify</strong> includes study notes and practice quizzes for <strong>AB-620</strong>, <strong>AB-900</strong>, <strong>AB-730</strong>, <strong>AB-731</strong>, and more—and isn't capped: tap <strong>+</strong> to add any Microsoft certification you want. <strong>Copilot Social</strong> tracks live updates from X, LinkedIn, and the Microsoft 365 Developer Blog.
             </p>
+            <div class="cert-highlights">
+              <div class="cert-pill"><strong>AB-620</strong> AI Agent Builder</div>
+              <div class="cert-pill"><strong>AB-900</strong> Copilot &amp; Agent Admin</div>
+              <div class="cert-pill"><strong>AB-730</strong> AI Business Pro</div>
+              <div class="cert-pill cert-pill--mint"><strong>+</strong> Add Any Cert</div>
+            </div>
           </div>
-          <div class="provider-grid" aria-label="Supported LLM Providers">
-            <span class="provider-pill">OpenAI</span>
-            <span class="provider-pill">Anthropic Claude</span>
-            <span class="provider-pill">Google Gemini</span>
-            <span class="provider-pill">xAI Grok</span>
-            <span class="provider-pill">OpenRouter</span>
-            <span class="provider-pill">+ More</span>
+
+          <div class="split-phones">
+            <figure class="mini-phone">
+              <img src="assets/screenshots/certify-dark.jpg" alt="Certify screen with AB-620, AB-900, AB-730, AB-731 and + button to add any certification" loading="lazy" />
+            </figure>
+            <figure class="mini-phone">
+              <img src="assets/screenshots/social-dark.jpg" alt="Copilot Social screen showing X, LinkedIn, and Microsoft 365 Developer Blog" loading="lazy" />
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="section" id="faq">
-      <div class="container faq-container">
-        <div class="section-header">
-          <span class="section-tag">PRE-FLIGHT CHECK</span>
-          <h2>Frequently Asked Questions</h2>
+    <!-- Interactive All-Screens Gallery -->
+    <section class="chapter chapter--alt" id="gallery">
+      <div class="container">
+        <div class="chapter-header">
+          <span class="chapter-eyebrow">EXPLORE EVERY SCREEN</span>
+          <h2>See the real app, tap by tap.</h2>
         </div>
 
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>How do I install the APK on Android?</summary>
-            <p>
-              Enter your email above to unlock and download <code>Copilot-Solution-Compass-47cc1f7.apk</code> (54.3 MB). Open the downloaded file on your Android device and allow <strong>Install unknown apps</strong> for your browser or file manager when prompted.
-            </p>
-          </details>
+        <div class="gallery-tabs" role="tablist" aria-label="App Screenshots">
+          <button type="button" class="g-tab is-active" role="tab" aria-selected="true" data-shot="plan-dark">Plan (Dark)</button>
+          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="plan-light">Plan (Light)</button>
+          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="flight-plan-build">Cleared for Build</button>
+          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="flight-plan-parts">6-Part Flight Plan</button>
+          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="learn-dark">Learn</button>
+          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="certify-dark">Certify (+ Any)</button>
+          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="social-dark">Copilot Social</button>
+          <button type="button" class="g-tab" role="tab" aria-selected="false" data-shot="ask-dark">Ask</button>
+        </div>
 
-          <details class="faq-item">
-            <summary>Am I limited to the pre-listed certifications in Certify mode?</summary>
-            <p>
-              No! Pre-listed tracks include <strong>AB-620</strong>, <strong>AB-900</strong>, <strong>AB-730</strong>, <strong>AB-731</strong>, and more—and you can tap the <strong>+</strong> button inside Certify to add any Microsoft certification you want with study notes and practice quizzes.
-            </p>
-          </details>
+        <div class="gallery-stage">
+          <div class="gallery-phone">
+            <img id="galleryImage" src="assets/screenshots/plan-dark.jpg" alt="Pilot of Copilot Plan screen in Dark Theme" />
+          </div>
+          <div class="gallery-info">
+            <span class="gallery-tag" id="galleryTag">PLAN • DARK THEME</span>
+            <h3 id="galleryTitle">File a flight plan for your idea</h3>
+            <p id="galleryDesc">Describe your business problem in plain words or attach a BRD/SOW (PDF, Word, or text up to 6 MB) to generate a complete Microsoft Copilot architecture.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <details class="faq-item">
-            <summary>Does the app support both Light and Dark themes?</summary>
-            <p>
-              Yes! Pilot of Copilot supports automatic Light and Dark themes. You can preview both right here using the theme toggle in the top navigation bar.
-            </p>
-          </details>
+    <!-- Apple-Style Tech Specs & BYOK -->
+    <section class="chapter" id="specs">
+      <div class="container">
+        <div class="chapter-header">
+          <span class="chapter-eyebrow">BYOK &amp; SPECIFICATIONS</span>
+          <h2>Built for privacy.<br />Powered by your own key.</h2>
+        </div>
 
-          <details class="faq-item">
-            <summary>Where can I share feedback or a business scenario?</summary>
-            <p>
-              Drop a real business scenario on <a href="https://lnkd.in/p/dFcrPb4T" target="_blank" rel="noopener noreferrer">Sapan Patel's LinkedIn announcement post</a> or test it directly inside the app's Plan mode.
-            </p>
-          </details>
+        <div class="specs-grid">
+          <div class="spec-row">
+            <div class="spec-key">Supported LLM Keys (BYOK)</div>
+            <div class="spec-val">OpenAI, Anthropic Claude, Google Gemini, xAI Grok, OpenRouter, and more</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Certifications</div>
+            <div class="spec-val">Pre-loaded tracks (AB-620, AB-900, AB-730, AB-731, etc.) + unlimited custom certs via the <strong>+</strong> button</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Document Upload</div>
+            <div class="spec-val">BRD &amp; SOW support — PDF, Word, or plain text up to 6 MB</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Appearance</div>
+            <div class="spec-val">Automatic Light &amp; Dark themes</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-key">Package</div>
+            <div class="spec-val"><code>Copilot-Solution-Compass-47cc1f7.apk</code> • Version 1.1.0 • 54.3 MB • Android 8.0+</div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="apple-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-text">Pilot of Copilot</span>
-        <p>Built by <strong>Sapan Patel</strong> • Enterprise AI Automation, Microsoft AI &amp; Anthropic FDE</p>
+      <div>
+        <strong>Pilot of Copilot</strong>
+        <p>Built by Sapan Patel • Enterprise AI Automation, Microsoft AI &amp; Anthropic FDE</p>
       </div>
       <div class="footer-links">
         <a href="https://lnkd.in/p/dFcrPb4T" target="_blank" rel="noopener noreferrer">LinkedIn Post</a>
-        <a href="https://in.linkedin.com/in/sapan-patel-807321222" target="_blank" rel="noopener noreferrer">Author Profile</a>
+        <a href="https://in.linkedin.com/in/sapan-patel-807321222" target="_blank" rel="noopener noreferrer">Sapan Patel</a>
         <a href="#download">Download APK</a>
       </div>
     </div>
