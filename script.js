@@ -1,5 +1,5 @@
 /**
- * Pilot of Copilot — Email Gate & Interactive Flight Planner
+ * Pilot of Copilot v1.1.0 — Email Gate & Exact App Tab Preview
  */
 const CONFIG = {
   APK_URL: "downloads/Copilot-Solution-Compass-47cc1f7.apk",
@@ -9,33 +9,137 @@ const CONFIG = {
   EMAIL_WEBHOOK_URL: "",
 };
 
-const SCENARIOS = {
-  invoice: {
-    prompt: "Automate vendor invoice extraction from Outlook and route approvals into SAP.",
-    tools: ["Power Automate", "AI Builder", "Copilot Studio"],
-    steps: [
-      "Trigger flow on incoming Outlook invoice attachments.",
-      "Extract PO & line items via AI Builder document model.",
-      "Post Teams Adaptive Card for manager approval & sync SAP.",
-    ],
+const APP_TABS = {
+  certify: {
+    title: "Certify",
+    subtitle: "Study notes and a practice quiz for each.",
+    render: () => `
+      <div class="app-list-card">
+        <div class="cert-badge">
+          <span class="cert-code">AB-620</span>
+          <span class="cert-level">Associate</span>
+        </div>
+        <div class="app-card-info">
+          <h4>AI Agent Builder Associate</h4>
+          <p>6 practice questions</p>
+        </div>
+        <span class="app-chevron" aria-hidden="true">&rsaquo;</span>
+      </div>
+      <div class="app-list-card">
+        <div class="cert-badge">
+          <span class="cert-code">AB-730</span>
+          <span class="cert-level">Fundamentals</span>
+        </div>
+        <div class="app-card-info">
+          <h4>AI Business Professional</h4>
+          <p>5 practice questions</p>
+        </div>
+        <span class="app-chevron" aria-hidden="true">&rsaquo;</span>
+      </div>
+      <div class="app-list-card">
+        <div class="cert-badge">
+          <span class="cert-code">AB-731</span>
+          <span class="cert-level">Fundamentals</span>
+        </div>
+        <div class="app-card-info">
+          <h4>AI Transformation Leader</h4>
+          <p>5 practice questions</p>
+        </div>
+        <span class="app-chevron" aria-hidden="true">&rsaquo;</span>
+      </div>
+    `,
   },
-  hr: {
-    prompt: "Build an internal HR policy Q&A assistant grounded in SharePoint handbooks.",
-    tools: ["Copilot Studio", "M365 Graph", "Teams Channel"],
-    steps: [
-      "Connect SharePoint HR policy library as a knowledge source.",
-      "Configure citations & RBAC permissions in Copilot Studio.",
-      "Publish directly to Microsoft Teams with usage telemetry.",
-    ],
+  plan: {
+    title: "Plan",
+    subtitle: "Describe a business idea or upload a BRD/SOW.",
+    render: () => `
+      <div class="plan-prompt-box">
+        <span class="plan-prompt-label">BUSINESS SCENARIO</span>
+        Automate vendor invoice triage from Outlook and route manager approvals into SAP.
+      </div>
+      <div class="plan-tools-row">
+        <span class="plan-tool-pill">Copilot Studio</span>
+        <span class="plan-tool-pill">Power Automate</span>
+        <span class="plan-tool-pill">AI Builder</span>
+      </div>
+      <div class="plan-steps-card">
+        <span class="plan-prompt-label">FLIGHT PLAN</span>
+        <ol>
+          <li>Trigger flow on incoming Outlook invoice attachments.</li>
+          <li>Extract PO &amp; line items with AI Builder document model.</li>
+          <li>Send Teams Adaptive Card approval &amp; sync to SAP.</li>
+        </ol>
+      </div>
+    `,
   },
-  dev: {
-    prompt: "Accelerate PR reviews and boilerplate generation across our engineering repos.",
-    tools: ["Copilot Code", "GitHub Actions", "Autopilot"],
-    steps: [
-      "Enable Copilot Code workspace instructions & repo context.",
-      "Automate PR summary and security checks in CI pipeline.",
-      "Track adoption & cycle-time lift across sprint teams.",
-    ],
+  learn: {
+    title: "Learn",
+    subtitle: "Short lessons for each Copilot tool.",
+    render: () => `
+      <div class="app-list-card">
+        <div class="app-icon-tile">CS</div>
+        <div class="app-card-info">
+          <h4>Copilot Studio</h4>
+          <p>Build custom agents with instructions &amp; skills</p>
+        </div>
+        <span class="app-chevron" aria-hidden="true">&rsaquo;</span>
+      </div>
+      <div class="app-list-card">
+        <div class="app-icon-tile">CW</div>
+        <div class="app-card-info">
+          <h4>Cowork</h4>
+          <p>Hand off multistep enterprise workflows</p>
+        </div>
+        <span class="app-chevron" aria-hidden="true">&rsaquo;</span>
+      </div>
+      <div class="app-list-card">
+        <div class="app-icon-tile">AP</div>
+        <div class="app-card-info">
+          <h4>Autopilot</h4>
+          <p>A constant cloud identity and agent runner</p>
+        </div>
+        <span class="app-chevron" aria-hidden="true">&rsaquo;</span>
+      </div>
+    `,
+  },
+  social: {
+    title: "Social",
+    subtitle: "Announcements from Microsoft's official feeds.",
+    render: () => `
+      <div class="app-list-card">
+        <div class="app-icon-tile">MS</div>
+        <div class="app-card-info">
+          <h4>Microsoft Blog • 2d ago</h4>
+          <p>Building AI agents with your team in Copilot Studio</p>
+        </div>
+        <span class="app-chevron" aria-hidden="true">&rsaquo;</span>
+      </div>
+      <div class="app-list-card">
+        <div class="app-icon-tile">IN</div>
+        <div class="app-card-info">
+          <h4>LinkedIn • Official</h4>
+          <p>New connectors &amp; governance controls for M365</p>
+        </div>
+        <span class="app-chevron" aria-hidden="true">&rsaquo;</span>
+      </div>
+    `,
+  },
+  ask: {
+    title: "Ask",
+    subtitle: "Your Copilot questions, answered via BYOK.",
+    render: () => `
+      <div class="plan-prompt-box">
+        <span class="plan-prompt-label">YOU</span>
+        Should I use Copilot Studio or Power Automate for a custom Teams FAQ bot?
+      </div>
+      <div class="plan-steps-card">
+        <span class="plan-prompt-label">PILOT OF COPILOT (BYOK)</span>
+        <ol>
+          <li>Use <strong>Copilot Studio</strong> for conversational Q&amp;A grounded in SharePoint docs.</li>
+          <li>Add <strong>Power Automate</strong> only if you need multi-system write-backs.</li>
+        </ol>
+      </div>
+    `,
   },
 };
 
@@ -66,7 +170,6 @@ async function submitEmailToWebhook(email) {
       }),
     });
   } catch (err) {
-    // Non-blocking: still allow APK download if webhook is unreachable
     console.warn("Webhook submission failed:", err);
   }
 }
@@ -131,40 +234,32 @@ function initEmailGate() {
   });
 }
 
-function initScenarioPreview() {
-  const output = document.getElementById("cockpitOutput");
-  const chips = document.querySelectorAll(".chip[data-scenario]");
+function initAppTabs() {
+  const titleEl = document.getElementById("appScreenTitle");
+  const subtitleEl = document.getElementById("appScreenSubtitle");
+  const bodyEl = document.getElementById("appBody");
+  const tabs = document.querySelectorAll(".nav-tab[data-tab]");
 
-  function renderScenario(key) {
-    const data = SCENARIOS[key];
-    if (!data || !output) return;
-
-    const toolsHtml = data.tools.map((t) => `<span class="tool-tag">${t}</span>`).join("");
-    const stepsHtml = data.steps.map((s) => `<li>${s}</li>`).join("");
-
-    output.innerHTML = `
-      <p class="output-prompt">${data.prompt}</p>
-      <div class="output-tools">${toolsHtml}</div>
-      <ol class="output-steps">${stepsHtml}</ol>
-    `;
+  function renderTab(tabKey) {
+    const tab = APP_TABS[tabKey];
+    if (!tab || !bodyEl) return;
+    titleEl.textContent = tab.title;
+    subtitleEl.textContent = tab.subtitle;
+    bodyEl.innerHTML = tab.render();
   }
 
-  chips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      chips.forEach((c) => {
-        c.classList.remove("is-active");
-        c.setAttribute("aria-selected", "false");
-      });
-      chip.classList.add("is-active");
-      chip.setAttribute("aria-selected", "true");
-      renderScenario(chip.dataset.scenario);
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      renderTab(btn.dataset.tab);
     });
   });
 
-  renderScenario("invoice");
+  renderTab("certify");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   initEmailGate();
-  initScenarioPreview();
+  initAppTabs();
 });
